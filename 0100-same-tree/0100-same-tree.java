@@ -14,30 +14,27 @@
  * }
  */
 class Solution {
-   
-
-public  List<Integer> storeElements(TreeNode root) {
-    List<Integer> list = new ArrayList<>();
-
-    if (root == null) {
-    list.add(Integer.MAX_VALUE);
-    return list;
-    }
-
-   
-    list.add(root.val);
-
-    list.addAll(storeElements(root.left));
-    list.addAll(storeElements(root.right));
-
-    return list;
-}
     public boolean isSameTree(TreeNode p, TreeNode q) {
-         List<Integer> tree1 = storeElements(p);
-         List<Integer> tree2 = storeElements(q);
+        Queue<TreeNode> Q = new LinkedList<>();
+        Q.add(q);
+        Q.add(p);
 
-        boolean ans = tree1.equals(tree2);
+        while(!Q.isEmpty()){
+            TreeNode first = Q.poll();
+            TreeNode second = Q.poll();
 
-        return ans;
+            if(first == null && second == null){
+                continue;
+            }
+            else if( first == null || second == null ||first.val != second.val ){
+                return false;
+            }
+
+            Q.add(first.left);
+            Q.add(second.left);
+            Q.add(first.right);
+            Q.add(second.right);
+        }
+        return true;
     }
 }
